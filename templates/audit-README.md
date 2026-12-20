@@ -20,9 +20,9 @@ Branch: <github-username>:<branch>
 
 - Exactly one of the first two boxes, and always the third.
 - `Related issue(s):` references the issue the pull request addresses. Every change starts with an issue.
-- **Filename:** an underscore between user name and branch, and only `A-Z a-z 0-9 . _ -`. A `:` or `/`
-  in a filename breaks `git checkout` on Windows. The `:` belongs only inside the file, on the
-  `Branch:` line.
+- **Filename:** an underscore between user name and branch, and only `A-Z a-z 0-9 . _ -`. Replace
+  `/` in a branch name with `-` (not `_`, e.g. `fix/foo` → `fix-foo`). A `:` or `/` in a filename
+  breaks `git checkout` on Windows. The `:` belongs only inside the file, on the `Branch:` line.
 
 With the project tooling, `just --justfile .ai/justfile generate-audit-file` creates this file for
 the current branch.

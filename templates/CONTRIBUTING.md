@@ -141,7 +141,8 @@ The `Related issue(s):` line must reference the issue the pull request
 addresses — which is one more reason the issue comes first.
 
 > **Filename:** use `<github-username>_<branch>.md` with an **underscore**, and
-> only cross-platform-safe characters (`A-Z a-z 0-9 . _ -`). Do **not** copy
+> only cross-platform-safe characters (`A-Z a-z 0-9 . _ -`). Replace `/` in a
+> branch name with `-` (not `_`, e.g. `fix/foo` → `fix-foo`). Do **not** copy
 > GitHub's `owner:branch` label into the filename — a `:` (or `/`) in a filename
 > breaks `git checkout` on Windows. The `:` belongs only *inside* the file, on
 > the `Branch:` line.
