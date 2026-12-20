@@ -45,7 +45,7 @@ Then:
 1. **Fork** the repository on GitHub.
 2. **Create a branch** from the repository's default branch (usually `master`,
    in a few repositories `main`), named after the issue, e.g. `fix_1234`.
-3. **Write tests first** — see [Test-driven: red, then green](#test-driven-red-then-green).
+3. **Write tests first** — see [Test-driven: green, red, then green](#test-driven-green-red-then-green).
 4. **Make your change**, following the code style of the surrounding code.
 5. **Add a changelog entry** for any user-visible change, referencing the
    issue (e.g. `(#1234)`).
@@ -65,24 +65,28 @@ as merged once the signed change is pushed.
 
 Git tags and releases are created by maintainers only.
 
-## Test-driven: red, then green
+## Test-driven: green, red, then green
 
-Changes are proven with tests, in two visible steps. This leaves reviewers with
-a completely convincing pull request, and the test stays in the suite so the
-problem cannot silently come back. (What a "test" is depends on the project -
-unit tests, conformance test vectors, a build check; see
-[DEVELOPMENT.md](DEVELOPMENT.md). Purely editorial changes skip the red/green
-steps, but still start from an issue.)
+Changes are proven with tests, in three visible CI steps: **green → red →
+green**. This confirms the baseline is healthy before your change, proves the
+new test fails before the implementation, and verifies the change makes it pass.
+(What a "test" is depends on the project - unit tests, conformance test vectors,
+a build check; see [DEVELOPMENT.md](DEVELOPMENT.md). Purely editorial changes
+skip the red/green steps, but still start from an issue.)
 
 1. **Agree on the issue.** For a bug: agreement that the current behavior *is*
    wrong. For a feature: agreement on the new behavior.
-2. **Red.** Push a test that demonstrates the bug (or specifies the missing
+2. **Baseline (green).** Push an initial commit containing only the AI-assistance
+   disclosure file (and, with the project tooling, the frozen issue created by
+   `just new-branch <N>` and pushed via `just publish`). CI must pass — this
+   confirms no pre-existing regressions or infra drift affect the branch.
+3. **Red.** Push a test that demonstrates the bug (or specifies the missing
    feature). It must **fail** — locally and in CI. Leave a pull request comment
    with your local failure output and a link to the failing CI run.
-3. **Implement** the fix or feature, and push it to the same pull request.
-4. **Green.** The test now **passes** — locally and in CI. Leave a pull request
+4. **Implement** the fix or feature, and push it to the same pull request.
+5. **Green.** The test now **passes** — locally and in CI. Leave a pull request
    comment with your local success output and a link to the passing CI run.
-5. **Request review**: comment "Ready for review & merge!".
+6. **Request review**: comment "Ready for review & merge!".
 
 Example comments:
 

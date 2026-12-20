@@ -1,6 +1,6 @@
 <!--
 Thank you for contributing! Please read CONTRIBUTING.md first - in particular:
-GitHub issue first, red -> green tests, and the AI-assistance disclosure file.
+GitHub issue first, green -> red -> green tests, and the AI-assistance disclosure file.
 -->
 
 ## Description
@@ -16,8 +16,9 @@ Closes #
 ## Checklist
 
 - [ ] The issue above exists, and the approach was agreed there
-- [ ] Red, then green: a failing test first, then the change that makes it pass, with links to both
-      CI runs in pull request comments (purely editorial changes skip this)
+- [ ] Green, red, then green: a green baseline commit first, then a failing test, then the change
+      that makes it pass, with links to the CI runs in pull request comments (purely editorial
+      changes skip this)
 - [ ] Tests pass locally on every runtime this project supports (see DEVELOPMENT.md)
 - [ ] Changelog entry referencing the issue, for any user-visible change
 - [ ] AI-assistance disclosure file added at `.audit/<github-username>_<branch>.md`
