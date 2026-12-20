@@ -42,7 +42,9 @@ Why this matters:
 
 Then:
 
-1. **Fork** the repository on GitHub.
+1. **Fork** the repository on GitHub and clone it with submodules
+   (`--recurse-submodules`, or run `git submodule update --init --recursive`
+   after cloning; exact commands are in [DEVELOPMENT.md](DEVELOPMENT.md)).
 2. **Create a branch** from the repository's default branch (usually `master`,
    in a few repositories `main`), named after the issue, e.g. `fix_1234`.
 3. **Write tests first** — see [Test-driven: red, then green](#test-driven-red-then-green).
