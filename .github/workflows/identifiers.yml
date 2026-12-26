@@ -58,7 +58,7 @@ on:
 
           Type         Trigger	                        Context	                Goal
           -----------------------------------------------------------------------------------------------------
-          development  pull_request_target (fork PR)   fork → base	            PR build/test
+          none         pull_request                    fork or branch → base    PR build/test, no GitHub release
           nightly      push (branch, not tagged)       base repo branch         Nightly (development) build
           stable       push (tag)                      base repo branch + tag   Stable (release) build
         value: ${{ jobs.build-identifiers.outputs.release_type }}
@@ -68,7 +68,7 @@ on:
           Resolved release identifier, combining PR, branch, or tag context with timestamp.
 
           Examples:
-            - development: "pr1680-oberstet_autobahn_python-rel_v25_9_1_part4b-202510091530"
+            - none: "pr1680-oberstet_autobahn_python-rel_v25_9_1_part4b-202510091530"
             - nightly: "master-202510091530"
             - stable: "v25_9_10"
         value: ${{ jobs.build-identifiers.outputs.release_name }}
@@ -357,10 +357,12 @@ jobs:
           # -------------------------------------------------------
           timestamp=$(date +'%Y%m%d%H%M')
 
-          # Fork detection: if head_repo differs from base_repo, it's always a development/PR build
-          # This is the PRIMARY signal, even if we couldn't resolve the PR number
-          if [[ "$pr_number" != "none" ]] || [[ "$head_repo" != "$base_repo" && "$head_repo" != "none" ]]; then
-            release_type="development"
+          # A build of a pull request (or of anything outside of the base repository) is never
+          # released: a release has only code which has landed. Decide on the event and on the head
+          # repository, and not only on the PR number, which can not always be resolved.
+          if [[ "$pr_number" != "none" ]] || [[ "$EVENT_NAME" == pull_request* || "${WR_EVENT:-}" == pull_request* ]] \
+              || [[ "$head_repo" != "$base_repo" && "$head_repo" != "none" ]]; then
+            release_type="none"
 
             # If we couldn't resolve PR number but detected a fork, create fallback identifier
             if [[ "$pr_number" == "none" ]]; then
